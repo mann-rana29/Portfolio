@@ -75,7 +75,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      cursor: none !important;
     }
 
     ::selection {
@@ -126,7 +125,7 @@
        LAYOUT
     ════════════════════════════════════════ */
     .container {
-      max-width: 850px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -135,7 +134,7 @@
       border-left: 1px solid var(--border);
       border-right: 1px solid var(--border);
       background: var(--bg);
-      max-width: 850px;
+      max-width: 720px;
       margin: 0 auto;
       position: relative;
     }
@@ -214,7 +213,7 @@
     }
 
     .nav-inner {
-      max-width: 850px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 0 16px;
       height: 48px;
@@ -604,7 +603,7 @@
       text-decoration: none;
       transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
       letter-spacing: 0.03em;
-      cursor: none;
+      cursor: pointer;
       position: relative;
       overflow: hidden;
     }
@@ -1134,7 +1133,11 @@
       border-radius: 8px;
       margin-bottom: 20px;
       position: relative;
-      background-size: cover;
+      background-color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.95) 0%, transparent 75%),
+        radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 18px 18px;
       background-position: center;
       display: flex;
       align-items: center;
@@ -1153,7 +1156,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.15);
+      background: rgba(255, 255, 255, 0.15);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
@@ -1164,17 +1167,18 @@
 
     .mockup-browser, .mockup-phone {
       position: relative;
-      background: #111;
-      border: 1px solid var(--border-mid);
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.25), 0 4px 12px -2px rgba(15, 23, 42, 0.1);
       overflow: hidden;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
       z-index: 1;
     }
 
     .project-showcase:hover .mockup-browser,
     .project-showcase:hover .mockup-phone {
       transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.35), 0 6px 16px -4px rgba(15, 23, 42, 0.15);
     }
 
     .mockup-browser {
@@ -1186,13 +1190,13 @@
     }
 
     .mockup-browser-header {
-      height: 16px;
-      background: var(--surface2);
-      border-bottom: 1px solid var(--border-mid);
+      height: 20px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
       display: flex;
       align-items: center;
-      padding: 0 8px;
-      gap: 5px;
+      padding: 0 10px;
+      gap: 6px;
     }
 
     .mockup-browser-dot {
@@ -1207,7 +1211,7 @@
     .mockup-browser-content {
       flex: 1;
       width: 100%;
-      background: #000;
+      background: #ffffff;
       overflow: hidden;
       position: relative;
     }
@@ -1224,8 +1228,8 @@
       height: 90%;
       aspect-ratio: 9/19;
       border-radius: 12px;
-      border: 3px solid var(--surface2);
-      background: #000;
+      border: 3px solid #e2e8f0;
+      background: #ffffff;
     }
 
     .mockup-phone-notch {
@@ -1235,7 +1239,7 @@
       transform: translateX(-50%);
       width: 35%;
       height: 10px;
-      background: var(--surface2);
+      background: #e2e8f0;
       border-bottom-left-radius: 4px;
       border-bottom-right-radius: 4px;
       z-index: 2;
@@ -1690,12 +1694,6 @@
       }
     }
   
-    /* Mobile Cursor Fix */
-    @media (max-width: 768px), (pointer: coarse) {
-      *, *::before, *::after { cursor: auto !important; }
-      .cursor { display: none !important; }
-    }
-  
     /* Improved Mobile Footer */
     .site-footer {
       margin-top: auto;
@@ -1706,7 +1704,7 @@
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
-      max-width: 1200px;
+      max-width: 720px;
       margin: 0 auto;
       width: 100%;
     }
@@ -1847,7 +1845,64 @@
       </div>
     </section>
 
-        <!-- ── TECH STACK ── -->
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience">
+      <div class="section-label reveal">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+        Experience
+      </div>
+      <div class="exp-list reveal">
+        <div class="exp-item">
+          <div class="exp-badge current-company">G</div>
+          <div class="exp-company">Groove Innovations</div>
+          <div class="exp-header">
+            <div class="exp-role">Gen AI Intern</div>
+            <div class="exp-date">May 2026 — Present</div>
+          </div>
+          <div class="exp-desc">
+            <ul>
+              <li>Built an AI-driven Whatsapp template creation tool enabling users to build complex Meta-complaint messaging schemas using natural language.</li>
+              <li>Developed a custom Python validation engine to enforce strict formatting, variable sequencing, and spam limits.</li>
+              <li>Built a closed feedback loop that feeds validation failures back to the LLM to silently debug and auto-correct structural JSON outputs before frontend rendering.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-badge">O</div>
+          <div class="exp-company">Oxytal</div>
+          <div class="exp-header">
+            <div class="exp-role">Software Engineer Intern</div>
+            <div class="exp-date">Jun 2025 — Jul 2025</div>
+          </div>
+          <div class="exp-desc">
+            <ul>
+              <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter APIs, automating article production workflows end-to-end.</li>
+              <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate and compare response quality, latency, and consistency across models.</li>
+              <li>Performed cross-browser automated functional testing using Playwright, improving test reliability across 5+ browsers and device configurations.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-badge">A</div>
+          <div class="exp-company">Aadi Foundation</div>
+          <div class="exp-header">
+            <div class="exp-role">Volunteer</div>
+            <div class="exp-date">May 2024 — Aug 2024</div>
+          </div>
+          <div class="exp-desc">
+            <ul>
+              <li>Led a team of interns to design and develop the Planet Success website.</li>
+              <li>Created responsive, user-centric web pages using HTML and CSS, delivering an optimized user experience across all devices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TECH STACK ── -->
     <section id="stack" style="padding: 56px 20px;">
       <div class="section-label reveal">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1963,75 +2018,6 @@
     </section>
 
 
-    <!-- ── EXPERIENCE ── -->
-    <section id="experience">
-      <div class="section-label reveal">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-        </svg>
-        Experience
-      </div>
-      <div class="exp-list reveal">
-        <div class="exp-item">
-          <div class="exp-badge current-company">G</div>
-          <div class="exp-company">Groove Innovations</div>
-          <div class="exp-header">
-            <div class="exp-role">Gen AI Intern</div>
-            <div class="exp-date">May 2026 — Present</div>
-          </div>
-          <div class="exp-desc">
-            <ul>
-              <li>Built an AI-driven Whatsapp template creation tool enabling users to build complex Meta-complaint messaging schemas using natural language.</li>
-              <li>Developed a custom Python validation engine to enforce strict formatting, variable sequencing, and spam limits.</li>
-              <li>Built a closed feedback loop that feeds validation failures back to the LLM to silently debug and auto-correct structural JSON outputs before frontend rendering.</li>
-            </ul>
-          </div>
-          <!-- <div class="exp-desc">
-            <ul>
-              <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter APIs, automating article production workflows end-to-end.</li>
-              <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate and compare response quality, latency, and consistency across models.</li>
-              <li>Performed cross-browser automated functional testing using Playwright, improving test reliability across 5+ browsers and device configurations.</li>
-            </ul>
-          </div> -->
-        </div>
-        <div class="exp-item">
-          <div class="exp-badge">O</div>
-          <div class="exp-company">Oxytal</div>
-          <div class="exp-header">
-            <div class="exp-role">Software Engineer Intern</div>
-            <div class="exp-date">Jun 2025 — Jul 2025</div>
-          </div>
-          <div class="exp-desc">
-            <ul>
-              <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter
-                APIs, automating article production workflows end-to-end.</li>
-              <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate
-                and compare response quality, latency, and consistency across models.</li>
-              <li>Performed cross-browser automated functional testing using Playwright, improving test reliability
-                across 5+ browsers and device configurations.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-badge">A</div>
-          <div class="exp-company">Aadi Foundation</div>
-          <div class="exp-header">
-            <div class="exp-role">Volunteer</div>
-            <div class="exp-date">May 2024 — Aug 2024</div>
-          </div>
-          <div class="exp-desc">
-            <ul>
-              <li>Led a team of interns to design and develop the Planet Success website.</li>
-              <li>Created responsive, user-centric web pages using HTML and CSS, delivering an optimized user experience
-                across all devices.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
     <!-- ── PROJECTS ── -->
     <section id="projects" style="padding: 56px 20px 0;">
       <div class="section-label reveal">
@@ -2047,7 +2033,7 @@
       <div class="projects-grid">
 
         <div class="project-card reveal">
-          <div class="project-showcase" style="background-image: url('assets/project_bg.png');" onclick="openProjectLightbox('chokho')">
+          <div class="project-showcase" onclick="openProjectLightbox('chokho')">
             <div class="mockup-browser">
               <div class="mockup-browser-header">
                 <div class="mockup-browser-dot red"></div>
@@ -2091,7 +2077,7 @@
         </div>
 
         <div class="project-card reveal reveal-delay-1">
-          <div class="project-showcase" style="background-image: url('assets/project_bg.png');" onclick="openProjectLightbox('drawmind')">
+          <div class="project-showcase" onclick="openProjectLightbox('drawmind')">
             <div class="mockup-browser">
               <div class="mockup-browser-header">
                 <div class="mockup-browser-dot red"></div>
@@ -2140,7 +2126,7 @@
 
         <!--
         <div class="project-card reveal reveal-delay-2">
-          <div class="project-showcase" style="background-image: url('assets/project_bg.png');" onclick="openProjectLightbox('dagadaya')">
+          <div class="project-showcase" onclick="openProjectLightbox('dagadaya')">
             <div class="mockup-phone">
               <div class="mockup-phone-notch"></div>
               <video autoplay loop muted playsinline>
@@ -2265,7 +2251,7 @@
         <!-- ── TYPING STATS (REMOVED) ── -->
 
   <!-- ── BLOG PREVIEW ── -->
-  <section id="blog-preview" style="padding: 35px 20px; max-width: 1240px; margin: 0 auto;">
+  <section id="blog-preview" style="padding: 35px 20px; max-width: 720px; margin: 0 auto;">
     <style>
       .explore-blog-list { display: flex; flex-direction: column; gap: 0; margin-top: 24px; border: 1px solid var(--border-mid); border-radius: 4px; padding: 0 16px; }
       .explore-blog-item { display: flex; gap: 20px; align-items: center; text-decoration: none; padding: 16px 0; border-radius: 0; transition: opacity 0.2s; border-bottom: 1px solid var(--border-mid); }
@@ -2328,8 +2314,8 @@
       </div> -->
 
       <div class="reveal" style="display: flex; justify-content: center; width: 100%; margin-bottom: 40px; overflow-x: auto; padding-bottom: 10px;">
-        <img class="gh-graph-dark" src="https://ghchart.rshah.org/19a5ff/mann-rana29" style="width: 100%; max-width: 850px; height: auto; min-width: 600px; filter: invert(1) hue-rotate(180deg) brightness(1.2);" alt="GitHub Contributions Grid Dark" />
-        <img class="gh-graph-light" src="https://ghchart.rshah.org/19a5ff/mann-rana29" style="width: 100%; max-width: 850px; height: auto; min-width: 600px;" alt="GitHub Contributions Grid Light" />
+        <img class="gh-graph-dark" src="https://ghchart.rshah.org/19a5ff/mann-rana29" style="width: 100%; max-width: 720px; height: auto; min-width: 500px; filter: invert(1) hue-rotate(180deg) brightness(1.2);" alt="GitHub Contributions Grid Dark" />
+        <img class="gh-graph-light" src="https://ghchart.rshah.org/19a5ff/mann-rana29" style="width: 100%; max-width: 720px; height: auto; min-width: 500px;" alt="GitHub Contributions Grid Light" />
       </div>
     </section>
 
@@ -2352,7 +2338,7 @@
   background: transparent;
   border: none;
   color: var(--text-dim);
-  cursor: none;
+  cursor: pointer;
   padding: 8px;
   animation: starFlowGlow 2.5s infinite ease-in-out;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -2372,7 +2358,7 @@
         .floating-like.liked {
           background: transparent;
           border-color: transparent;
-          cursor: none;
+          cursor: default;
         }
         .floating-like.liked svg {
           fill: #fbbf24;
@@ -2853,8 +2839,6 @@
   </script>
 
   <script src="assets/js/interactions.js"></script>
-  
-  <script src="assets/js/cursor.js"></script>
 </body>
 
 </html>

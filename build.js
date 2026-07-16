@@ -106,7 +106,7 @@ function generatePage(contentHtml, title, description, urlPath, image, showHero 
     </section>` : '';
 
   const coverImage = image ? `
-    <div class="reveal reveal-delay-2" style="width: 100%; max-width: 1000px; height: 320px; margin: 0 auto 16px auto; border-radius: 12px; overflow: hidden; padding: 0 24px; box-sizing: border-box;">
+    <div class="reveal reveal-delay-2" style="width: 100%; max-width: 720px; height: 320px; margin: 0 auto 16px auto; border-radius: 12px; overflow: hidden; padding: 0 24px; box-sizing: border-box;">
       <img src="${image}" alt="${title}" style="width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 12px; display: block;">
     </div>
   ` : '';
@@ -288,7 +288,7 @@ for (const post of posts) {
 // 3. Generate blog list page
 const blogListStyle = `
     <style>
-      .blog-list { padding: 40px 24px; max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+      .blog-list { padding: 40px 24px; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
       .blog-row { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 24px 16px; border-bottom: 1px solid var(--border-mid); text-decoration: none; transition: all 0.2s ease; border-radius: 8px; align-items: start; }
       .blog-image { width: 140px; height: 90px; border-radius: 8px; overflow: hidden; background: var(--surface2); }
       .blog-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
