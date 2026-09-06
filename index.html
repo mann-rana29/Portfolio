@@ -512,19 +512,21 @@
     @media(max-width:768px) {
       .hero-inner {
         flex-direction: column-reverse;
-        gap: 24px;
-        align-items: center;
+        gap: 16px;
+        align-items: flex-start;
       }
 
       .hero-content {
-        text-align: center;
+        text-align: left;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
+        margin-left: 8px;
       }
 
       .hero-image-area {
         margin-right: 0;
+        margin-left: 35px;
       }
     }
 
@@ -571,7 +573,12 @@
 
     .hero h1 em {
       font-style: normal;
-      color: var(--text-dim);
+      background: linear-gradient(90deg, #ff0055, #00f2fe, #4facfe, #ff0844, #ff0055);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: textFlow 4s linear infinite;
     }
 
     .hero-sub {
@@ -581,6 +588,11 @@
       max-width: 480px;
       margin-bottom: 28px;
       letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    @keyframes textFlow {
+      to { background-position: 200% center; }
     }
 
     .hero-actions {
@@ -823,12 +835,14 @@
       }
 
       .hero h1 {
-        font-size: clamp(2.8rem, 12vw, 3.6rem);
+        font-size: clamp(2.5rem, 10vw, 3.4rem);
         margin-bottom: 12px;
       }
 
       .hero-sub {
-        display: none;
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
       }
 
       .hero-actions {
@@ -836,13 +850,13 @@
       }
 
       .photo-stack {
-        width: 145px;
-        height: 195px;
+        width: 125px;
+        height: 170px;
       }
 
       .photo-card {
-        width: 145px;
-        height: 195px;
+        width: 125px;
+        height: 170px;
       }
     }
 
@@ -1036,7 +1050,7 @@
       line-height: 1.6;
       flex: 1;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
       transition: all 0.3s ease;
@@ -1822,7 +1836,7 @@
             hi, I'm <em>Mann</em>.
           </h1>
           <p class="hero-sub reveal reveal-delay-2">
-            Software engineer building autonomous AI agents & robust backends.
+            Software Engineer building autonomous <br> AI agents, workflows & robust backends.
           </p>
           <div class="hero-actions reveal reveal-delay-3">
             <a href="https://github.com/mann-rana29" target="_blank" class="btn-lg btn-fill">
