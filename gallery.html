@@ -950,10 +950,40 @@
       white-space: nowrap;
     }
 
+    .exp-desc-wrapper {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
     .exp-desc {
       font-size: 0.85rem;
       color: var(--text-dim);
       line-height: 1.6;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .exp-desc.expanded {
+      -webkit-line-clamp: unset;
+    }
+
+    .exp-more-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0 4px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .exp-more-btn:hover {
+      color: var(--text);
     }
 
     .exp-desc ul {

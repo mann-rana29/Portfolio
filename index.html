@@ -1035,10 +1035,40 @@
       white-space: nowrap;
     }
 
+    .exp-desc-wrapper {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
     .exp-desc {
       font-size: 0.85rem;
       color: var(--text-dim);
       line-height: 1.6;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .exp-desc.expanded {
+      -webkit-line-clamp: unset;
+    }
+
+    .exp-more-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0 4px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .exp-more-btn:hover {
+      color: var(--text);
     }
 
     .exp-desc ul {
@@ -1867,17 +1897,20 @@
             <div class="exp-role">Gen AI Intern</div>
             <div class="exp-date">May 2026 — Aug 2026</div>
           </div>
-          <div class="exp-desc">
-            <ul>
-              <li>Built an AI-powered WhatsApp template builder that lets non-technical users create Meta-compliant messaging schemas
-from plain natural language input, cutting template creation time from 15 minutes to under 2 minutes.
-              <li>Built a self-correcting feedback loop where LLM outputs failing schema validation are automatically re-prompted,
-resolving 80% of structural errors/hallucinations without manual debugging.</li>
-              <li>Used Agentic AI coding assistants (Antigravity/Claude Code) with custom MCP servers to automate repetitive backend
-tasks and code review, speeding up development cycles</li>
-              <li>Designed a webhook-based ingestion pipeline that captures lead events in real time and automatically recalculates
-scores and bucket classification, removing the need for manual score updates.</li>
-            </ul>
+          <div class="exp-desc-wrapper">
+            <div class="exp-desc">
+              <ul>
+                <li>Built an AI-powered WhatsApp template builder that lets non-technical users create Meta-compliant messaging schemas
+  from plain natural language input, cutting template creation time from 15 minutes to under 2 minutes.
+                <li>Built a self-correcting feedback loop where LLM outputs failing schema validation are automatically re-prompted,
+  resolving 80% of structural errors/hallucinations without manual debugging.</li>
+                <li>Used Agentic AI coding assistants (Antigravity/Claude Code) with custom MCP servers to automate repetitive backend
+  tasks and code review, speeding up development cycles</li>
+                <li>Designed a webhook-based ingestion pipeline that captures lead events in real time and automatically recalculates
+  scores and bucket classification, removing the need for manual score updates.</li>
+              </ul>
+            </div>
+            <button class="exp-more-btn" onclick="const desc = this.previousElementSibling; desc.classList.toggle('expanded'); this.textContent = desc.classList.contains('expanded') ? 'less' : 'more';">more</button>
           </div>
         </div>
         <div class="exp-item">
@@ -1887,12 +1920,15 @@ scores and bucket classification, removing the need for manual score updates.</l
             <div class="exp-role">Software Engineer Intern</div>
             <div class="exp-date">Jun 2025 — Jul 2025</div>
           </div>
-          <div class="exp-desc">
-            <ul>
-              <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter APIs, automating article production workflows end-to-end.</li>
-              <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate and compare response quality, latency, and consistency across models.</li>
-              <li>Performed cross-browser automated functional testing using Playwright, improving test reliability across 5+ browsers and device configurations.</li>
-            </ul>
+          <div class="exp-desc-wrapper">
+            <div class="exp-desc">
+              <ul>
+                <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter APIs, automating article production workflows end-to-end.</li>
+                <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate and compare response quality, latency, and consistency across models.</li>
+                <li>Performed cross-browser automated functional testing using Playwright, improving test reliability across 5+ browsers and device configurations.</li>
+              </ul>
+            </div>
+            <button class="exp-more-btn" onclick="const desc = this.previousElementSibling; desc.classList.toggle('expanded'); this.textContent = desc.classList.contains('expanded') ? 'less' : 'more';">more</button>
           </div>
         </div>
         <!-- <div class="exp-item">
@@ -2051,7 +2087,7 @@ scores and bucket classification, removing the need for manual score updates.</l
                 <div class="mockup-browser-dot green"></div>
               </div>
               <video autoplay loop muted playsinline>
-                  <source src="https://res.cloudinary.com/mannr075/video/upload/v1780721808/Choho_AI_for_Accountable_Waste_Management_2026-06-06T04-13-53-242Z_z5zuno.mp4#t=30" type="video/mp4">
+                  <source src="https://res.cloudinary.com/mannr075/video/upload/e_volume:400/v1780721808/Choho_AI_for_Accountable_Waste_Management_2026-06-06T04-13-53-242Z_z5zuno.mp4#t=30" type="video/mp4">
               </video>
             </div>
           </div>
@@ -2785,7 +2821,7 @@ scores and bucket classification, removing the need for manual score updates.</l
       /* ── LIGHTBOX LOGIC ── */
       const projectMedia = {
         'chokho': [
-          { type: 'video', src: 'https://res.cloudinary.com/mannr075/video/upload/v1780721808/Choho_AI_for_Accountable_Waste_Management_2026-06-06T04-13-53-242Z_z5zuno.mp4' }
+          { type: 'video', src: 'https://res.cloudinary.com/mannr075/video/upload/e_volume:400/v1780721808/Choho_AI_for_Accountable_Waste_Management_2026-06-06T04-13-53-242Z_z5zuno.mp4' }
         ],
         'drawmind': [
           { type: 'video', src: 'https://res.cloudinary.com/mannr075/video/upload/v1779404299/demo_qjrurr.mp4' }
