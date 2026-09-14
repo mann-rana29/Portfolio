@@ -553,7 +553,16 @@
 
     .hero h1 em {
       font-style: normal;
-      color: var(--text-dim);
+      background: linear-gradient(90deg, #047857, #34d399, #065f46, #34d399, #047857);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: textFlow 4s linear infinite;
+    }
+
+    @keyframes textFlow {
+      to { background-position: 200% center; }
     }
 
     .hero-sub {
@@ -1703,6 +1712,7 @@
         </a>
         <div class="nav-links">
           <a href="index.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Home</a>
+          <a href="project.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Projects</a>
           <a href="gallery.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Gallery</a>
           <a href="blog.html" style="color: var(--text);" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Blog</a>
         </div>
@@ -1734,6 +1744,7 @@
       </div>
       <div class="mobile-menu" id="mobileMenu">
         <a href="index.html" onclick="closeMobile()">Home</a>
+        <a href="project.html" onclick="closeMobile()">Projects</a>
         <a href="gallery.html" onclick="closeMobile()">Gallery</a>
         <a href="blog.html" onclick="closeMobile()">Blog</a>
       </div>

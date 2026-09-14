@@ -669,6 +669,64 @@
       transform: translateY(-3px) scale(1.02);
       box-shadow: 0 10px 24px color-mix(in srgb, var(--text) 20%, transparent);
     }
+
+    /* ════════════════════════════════════════
+       CONTACT SEND BUTTON
+    ════════════════════════════════════════ */
+    .contact-send-btn {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: royalblue;
+      color: white;
+      padding: 12px 22px;
+      padding-left: 18px;
+      display: inline-flex;
+      align-items: center;
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .contact-send-btn span {
+      display: block;
+      margin-left: 0.3em;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .contact-send-btn svg {
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.3s ease-in-out;
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact-send-btn:hover .svg-wrapper {
+      animation: fly-1 0.6s ease-in-out infinite alternate;
+    }
+
+    .contact-send-btn:hover svg {
+      transform: translateX(1.2em) rotate(45deg) scale(1.1);
+    }
+
+    .contact-send-btn:hover span {
+      transform: translateX(5em);
+    }
+
+    .contact-send-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes fly-1 {
+      from { transform: translateY(0.1em); }
+      to { transform: translateY(-0.1em); }
+    }
+
 \n    .social-actions {
       display: flex;
       gap: 10px;
@@ -1049,29 +1107,7 @@
       color: var(--text-dim);
       line-height: 1.6;
       flex: 1;
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
       transition: all 0.3s ease;
-    }
-
-    .exp-desc.expanded {
-      -webkit-line-clamp: unset;
-    }
-
-    .exp-more-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.8rem;
-      padding: 0 4px;
-      white-space: nowrap;
-      transition: color 0.2s;
-    }
-    .exp-more-btn:hover {
-      color: var(--text);
     }
 
     .exp-desc ul {
@@ -1101,10 +1137,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--border-mid);
+      border-radius: 4px;
       overflow: hidden;
-      margin-bottom: 56px;
     }
 
     @media(max-width:768px) {
@@ -1786,6 +1821,7 @@
         <div class="nav-links">
           
           <!-- <a href="#about">About</a> -->
+          <a href="project.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Projects</a>
           <a href="gallery.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Gallery</a>
           <a href="blog.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Blog</a>
         </div>
@@ -1822,6 +1858,7 @@
       <div class="mobile-menu" id="mobileMenu">
         
         <!-- <a href="#about" onclick="closeMobile()">About</a> -->
+          <a href="project.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Projects</a>
           <a href="gallery.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Gallery</a>
         <a href="blog.html" onclick="if(typeof closeMobile !== 'undefined') closeMobile()">Blog</a>
       </div>
@@ -1845,8 +1882,16 @@
             <a href="https://www.linkedin.com/in/mann-rana29" target="_blank" class="btn-lg btn-fill">
               LinkedIn
             </a>
-            <a href="mailto:[mannworks247@gmail.com]" class="btn-lg btn-fill">
-              Contact
+            <a href="mailto:mannworks247@gmail.com" class="contact-send-btn">
+              <div class="svg-wrapper-1">
+                <div class="svg-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                    <path fill="currentColor" d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path>
+                  </svg>
+                </div>
+              </div>
+              <span>Contact</span>
             </a>
           </div>
         </div>
@@ -1874,10 +1919,10 @@
               <img src="https://res.cloudinary.com/mannr075/image/upload/q_auto,f_auto,w_800/v1779400242/profile4_luc792.jpg"
                 alt="Profile photo" draggable="false" />
             </div>
-            <div class="photo-card" draggable="false">
+            <!-- <div class="photo-card" draggable="false">
               <img src="https://res.cloudinary.com/mannr075/image/upload/v1788003821/pfp_ndlo0u.jpg"
                 alt="Profile photo" draggable="false" />
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -1902,7 +1947,7 @@
           </div>
           <div class="exp-desc-wrapper">
             <div class="exp-desc">
-              <ul>
+              <!-- <ul>
                 <li>Built an AI-powered WhatsApp template builder that lets non-technical users create Meta-compliant messaging schemas
   from plain natural language input, cutting template creation time from 15 minutes to under 2 minutes.
                 <li>Built a self-correcting feedback loop where LLM outputs failing schema validation are automatically re-prompted,
@@ -1911,9 +1956,9 @@
   tasks and code review, speeding up development cycles</li>
                 <li>Designed a webhook-based ingestion pipeline that captures lead events in real time and automatically recalculates
   scores and bucket classification, removing the need for manual score updates.</li>
-              </ul>
+              </ul> -->
+              Built an AI-powered WhatsApp template builder that enables non-technical users to create Meta-compliant messaging schemas, alongside a real-time webhook pipeline for automated lead scoring, classification, and LLM-based error correction.
             </div>
-            <button class="exp-more-btn" onclick="const desc = this.previousElementSibling; desc.classList.toggle('expanded'); this.textContent = desc.classList.contains('expanded') ? 'less' : 'more';">more</button>
           </div>
         </div>
         <div class="exp-item">
@@ -1925,13 +1970,13 @@
           </div>
           <div class="exp-desc-wrapper">
             <div class="exp-desc">
-              <ul>
+              <!-- <ul>
                 <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter APIs, automating article production workflows end-to-end.</li>
                 <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate and compare response quality, latency, and consistency across models.</li>
                 <li>Performed cross-browser automated functional testing using Playwright, improving test reliability across 5+ browsers and device configurations.</li>
-              </ul>
+              </ul> -->
+              Integrated multiple LLMs into CRM workflows and built an AI-powered article generation platform using FastAPI, Python, OpenRouter, and React, while also developing automated cross-browser testing with Playwright and deploying the application on Vercel and Render.
             </div>
-            <button class="exp-more-btn" onclick="const desc = this.previousElementSibling; desc.classList.toggle('expanded'); this.textContent = desc.classList.contains('expanded') ? 'less' : 'more';">more</button>
           </div>
         </div>
         <!-- <div class="exp-item">
@@ -2068,7 +2113,7 @@
 
 
     <!-- ── PROJECTS ── -->
-    <section id="projects" style="padding: 56px 20px 0;">
+    <section id="projects" style="padding: 56px 20px 32px;">
       <div class="section-label reveal">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -2077,7 +2122,7 @@
           <rect x="14" y="14" width="7" height="7" />
           <rect x="3" y="14" width="7" height="7" />
         </svg>
-        Projects
+        Major Projects
       </div>
       <div class="projects-grid">
 
@@ -2090,7 +2135,7 @@
                 <div class="mockup-browser-dot green"></div>
               </div>
               <video autoplay loop muted playsinline>
-                  <source src="https://res.cloudinary.com/mannr075/video/upload/e_volume:400/v1780721808/Choho_AI_for_Accountable_Waste_Management_2026-06-06T04-13-53-242Z_z5zuno.mp4#t=30" type="video/mp4">
+                  <source src="https://res.cloudinary.com/mannr075/video/upload/e_volume:400/v1780721808/Choho_AI_for_Accountable_Waste_Management_2026-06-06T04-13-53-242Z_z5zuno.mp4#t=110" type="video/mp4">
               </video>
             </div>
           </div>
@@ -2179,7 +2224,7 @@
             <div class="mockup-phone">
               <div class="mockup-phone-notch"></div>
               <video autoplay loop muted playsinline>
-                <source src="https://res.cloudinary.com/mannr075/video/upload/v1779405224/demo_2_uwgykp.mp4" type="video/mp4">
+                <source src="https://res.cloudinary.com/mannr075/video/upload/v1789390952/Offline_Voice_AI_for_Farmers_Dagadia_2026-09-13T19-35-00-124Z_r7ul7p.mp4" type="video/mp4">
               </video>
             </div>
           </div>
@@ -2209,6 +2254,11 @@
         </div>
         -->
 
+      </div>
+      <a href="project.html" class="explore-btn reveal" style="border-radius: 4px; margin-top: 24px;">
+        View More Projects
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
 
     </section>
 
@@ -2830,7 +2880,7 @@
           { type: 'video', src: 'https://res.cloudinary.com/mannr075/video/upload/v1779404299/demo_qjrurr.mp4' }
         ],
         'dagadaya': [
-          { type: 'video', src: 'https://res.cloudinary.com/mannr075/video/upload/v1779405224/demo_2_uwgykp.mp4' }
+          { type: 'video', src: 'https://res.cloudinary.com/mannr075/video/upload/v1789390952/Offline_Voice_AI_for_Farmers_Dagadia_2026-09-13T19-35-00-124Z_r7ul7p.mp4' }
         ]
       };
 
