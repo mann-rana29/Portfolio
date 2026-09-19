@@ -28,6 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
   <style>
     /* ════════════════════════════════════════
        DESIGN TOKENS
@@ -675,7 +681,7 @@
     ════════════════════════════════════════ */
     .contact-send-btn {
       font-family: var(--font);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
       background: royalblue;
       color: white;
@@ -684,12 +690,12 @@
       display: inline-flex;
       align-items: center;
       border: none;
-      border-radius: 12px;
+      border-radius: var(--radius);
       overflow: hidden;
       transition: all 0.2s;
       cursor: pointer;
       text-decoration: none;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
 
     .contact-send-btn span {
@@ -1017,62 +1023,38 @@
       flex-direction: column;
       margin-bottom: 48px;
       margin-top: 16px;
-      margin-left: 16px;
-      border-left: 1px solid var(--border-mid);
+      gap: 32px;
     }
 
     .exp-item {
       position: relative;
-      padding: 16px 0 16px 32px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
       background: transparent;
     }
 
-    .exp-item:first-child {
-      padding-top: 0;
+    .exp-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 0;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--border-mid);
+      padding: 4px;
+      flex-shrink: 0;
     }
 
-    .exp-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .exp-badge {
-      position: absolute;
-      left: -5px;
-      top: 22px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--border-mid);
-      z-index: 1;
-      color: transparent;
-      font-size: 0;
-      border: none;
-    }
-
-    .exp-item:first-child .exp-badge {
-      top: 6px;
-      background: var(--text);
-      box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--text-dim);
-    }
-
-    .exp-badge.current-company {
-      background: rgba(59, 130, 246, 0.15);
-      border-color: #3b82f6;
-      color: #3b82f6;
-      box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
-      animation: bluePulse 2s infinite ease-in-out;
-    }
-    @keyframes bluePulse {
-      0% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.4); }
-      50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8); }
-      100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.4); }
+    .exp-content {
+      flex: 1;
+      min-width: 0;
     }
 
     .exp-company {
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 2px;
     }
 
     .exp-header {
@@ -1939,43 +1921,47 @@
       </div>
       <div class="exp-list reveal">
         <div class="exp-item">
-          <div class="exp-badge current-company">G</div>
-          <div class="exp-company">Groove Innovations</div>
-          <div class="exp-header">
-            <div class="exp-role">Gen AI Intern</div>
-            <div class="exp-date">May 2026 — Aug 2026</div>
-          </div>
-          <div class="exp-desc-wrapper">
-            <div class="exp-desc">
-              <!-- <ul>
-                <li>Built an AI-powered WhatsApp template builder that lets non-technical users create Meta-compliant messaging schemas
-  from plain natural language input, cutting template creation time from 15 minutes to under 2 minutes.
-                <li>Built a self-correcting feedback loop where LLM outputs failing schema validation are automatically re-prompted,
-  resolving 80% of structural errors/hallucinations without manual debugging.</li>
-                <li>Used Agentic AI coding assistants (Antigravity/Claude Code) with custom MCP servers to automate repetitive backend
-  tasks and code review, speeding up development cycles</li>
-                <li>Designed a webhook-based ingestion pipeline that captures lead events in real time and automatically recalculates
-  scores and bucket classification, removing the need for manual score updates.</li>
-              </ul> -->
-              Built an AI-powered WhatsApp template builder that enables non-technical users to create Meta-compliant messaging schemas, alongside a real-time webhook pipeline for automated lead scoring, classification, and LLM-based error correction.
+          <img src="assets/images/groove_logo.jpg" alt="Groove Innovations" class="exp-logo" />
+          <div class="exp-content">
+            <div class="exp-company">Groove Innovations</div>
+            <div class="exp-header">
+              <div class="exp-role">Gen AI Intern</div>
+              <div class="exp-date">May 2026 — Aug 2026</div>
+            </div>
+            <div class="exp-desc-wrapper">
+              <div class="exp-desc">
+                <!-- <ul>
+                  <li>Built an AI-powered WhatsApp template builder that lets non-technical users create Meta-compliant messaging schemas
+    from plain natural language input, cutting template creation time from 15 minutes to under 2 minutes.
+                  <li>Built a self-correcting feedback loop where LLM outputs failing schema validation are automatically re-prompted,
+    resolving 80% of structural errors/hallucinations without manual debugging.</li>
+                  <li>Used Agentic AI coding assistants (Antigravity/Claude Code) with custom MCP servers to automate repetitive backend
+    tasks and code review, speeding up development cycles</li>
+                  <li>Designed a webhook-based ingestion pipeline that captures lead events in real time and automatically recalculates
+    scores and bucket classification, removing the need for manual score updates.</li>
+                </ul> -->
+                Built an AI-powered WhatsApp template builder that enables non-technical users to create Meta-compliant messaging schemas, alongside a real-time webhook pipeline for automated lead scoring, classification, and LLM-based error correction.
+              </div>
             </div>
           </div>
         </div>
         <div class="exp-item">
-          <div class="exp-badge">O</div>
-          <div class="exp-company">Oxytal</div>
-          <div class="exp-header">
-            <div class="exp-role">Software Engineer Intern</div>
-            <div class="exp-date">Jun 2025 — Jul 2025</div>
-          </div>
-          <div class="exp-desc-wrapper">
-            <div class="exp-desc">
-              <!-- <ul>
-                <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter APIs, automating article production workflows end-to-end.</li>
-                <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate and compare response quality, latency, and consistency across models.</li>
-                <li>Performed cross-browser automated functional testing using Playwright, improving test reliability across 5+ browsers and device configurations.</li>
-              </ul> -->
-              Integrated multiple LLMs into CRM workflows and built an AI-powered article generation platform using FastAPI, Python, OpenRouter, and React, while also developing automated cross-browser testing with Playwright and deploying the application on Vercel and Render.
+          <img src="assets/images/oxytal_logo.jpg" alt="Oxytal" class="exp-logo" />
+          <div class="exp-content">
+            <div class="exp-company">Oxytal</div>
+            <div class="exp-header">
+              <div class="exp-role">Software Engineer Intern</div>
+              <div class="exp-date">Jun 2025 — Jul 2025</div>
+            </div>
+            <div class="exp-desc-wrapper">
+              <div class="exp-desc">
+                <!-- <ul>
+                  <li>Engineered and deployed an AI-powered content generation microservice using FastAPI and OpenRouter APIs, automating article production workflows end-to-end.</li>
+                  <li>Developed a multi-LLM benchmarking pipeline integrating Gemini, DeepSeek, and ChatGPT APIs to evaluate and compare response quality, latency, and consistency across models.</li>
+                  <li>Performed cross-browser automated functional testing using Playwright, improving test reliability across 5+ browsers and device configurations.</li>
+                </ul> -->
+                Integrated multiple LLMs into CRM workflows and built an AI-powered article generation platform using FastAPI, Python, OpenRouter, and React, while also developing automated cross-browser testing with Playwright and deploying the application on Vercel and Render.
+              </div>
             </div>
           </div>
         </div>
@@ -2601,18 +2587,7 @@
 
   <script>
     window.initInteractions = function() {
-      /* ── THEME ── */
-    const html = document.documentElement;
-    const themeBtn = document.getElementById('themeBtn');
-    const saved = localStorage.getItem('theme') || 'dark';
-    html.setAttribute('data-theme', saved);
-    themeBtn.addEventListener('click', () => {
-      const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', t);
-      localStorage.setItem('theme', t);
-    });
-
-    /* ── HAMBURGER ── */
+      /* ── HAMBURGER ── */
     const ham = document.getElementById('hamburger');
     const mob = document.getElementById('mobileMenu');
     ham.addEventListener('click', () => {

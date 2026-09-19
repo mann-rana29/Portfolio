@@ -277,7 +277,30 @@ function initInteractions() {
 
 // Initialize immediately if DOM is ready, otherwise wait for DOMContentLoaded
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initInteractions);
+  document.addEventListener('DOMContentLoaded', () => {
+    initInteractions();
+    initThemeToggle();
+  });
 } else {
   initInteractions();
+  initThemeToggle();
+}
+
+function initThemeToggle() {
+  const themeBtn = document.getElementById('themeBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+    });
+  }
+
+  // Listen for theme changes from other tabs
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'theme' && e.newValue) {
+      document.documentElement.setAttribute('data-theme', e.newValue);
+    }
+  });
 }
