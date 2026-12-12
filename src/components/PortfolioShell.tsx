@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { RacingCarBar } from "@/components/RacingCarBar";
 import { SITE_CONFIG } from "@/data/portfolioData";
 
 interface PortfolioShellProps {
@@ -40,7 +41,8 @@ export function PortfolioShell({
   const isBlog = pathname === "/blog" || pathname.startsWith("/blog/");
 
   return (
-    <div className="border-wrapper">
+    <>
+      <div className="border-wrapper">
       <div className="corner corner-tl" />
       <div className="corner corner-tr" />
       <div className="corner corner-bl" />
@@ -260,5 +262,7 @@ export function PortfolioShell({
         </div>
       </footer>
     </div>
+    <RacingCarBar />
+    </>
   );
 }

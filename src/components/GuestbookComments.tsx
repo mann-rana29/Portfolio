@@ -151,9 +151,9 @@ export function GuestbookComments({ pageId }: { pageId: string }) {
             width: "100%",
             maxWidth: "100%",
             boxSizing: "border-box",
-            background: "transparent",
+            background: "var(--surface)",
             marginTop: "24px",
-            borderRadius: 0,
+            borderRadius: "6px",
           }}
         >
           <form
