@@ -1,0 +1,14 @@
+<svg width="48" height="48" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="256" height="256" fill="#242938" rx="60"/>
+  <!-- Cyclic directed agent graph emblem for LangGraph -->
+  <path d="M82 90C105 62 151 62 174 90" stroke="#38BDF8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M180 118C186 146 170 176 142 186" stroke="#2DD4BF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M114 186C86 176 70 146 76 118" stroke="#A78BFA" stroke-width="12" stroke-linecap="round"/>
+  <path d="M98 106L158 106L128 164Z" stroke="#E2E8F0" stroke-width="10" stroke-linejoin="round" stroke-opacity="0.7"/>
+  <circle cx="80" cy="104" r="20" fill="#38BDF8"/>
+  <circle cx="176" cy="104" r="20" fill="#2DD4BF"/>
+  <circle cx="128" cy="178" r="20" fill="#FFFFFF"/>
+  <circle cx="80" cy="104" r="8" fill="#242938"/>
+  <circle cx="176" cy="104" r="8" fill="#242938"/>
+  <circle cx="128" cy="178" r="8" fill="#242938"/>
+</svg>

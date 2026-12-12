@@ -1,0 +1,11 @@
+<svg width="48" height="48" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="256" height="256" fill="#242938" rx="60"/>
+  <!-- LangChain link + parrot-inspired clean geometric emblem -->
+  <g stroke="#2DD4BF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 94L76 122C62.7 135.3 62.7 156.7 76 170C89.3 183.3 110.7 183.3 124 170L142 152"/>
+    <path d="M152 162L180 134C193.3 120.7 193.3 99.3 180 86C166.7 72.7 145.3 72.7 132 86L114 104"/>
+  </g>
+  <circle cx="128" cy="128" r="14" fill="#FFFFFF"/>
+  <circle cx="170" cy="68" r="10" fill="#38BDF8"/>
+  <path d="M84 188C96 196 112 198 128 194" stroke="#38BDF8" stroke-width="10" stroke-linecap="round"/>
+</svg>
