@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AchievementsMarquee } from "@/components/AchievementsMarquee";
+import { GitHubContributions } from "@/components/GitHubContributions";
 import { PhotoStack } from "@/components/PhotoStack";
 import { PortfolioShell } from "@/components/PortfolioShell";
 import { ProjectShowcaseGrid } from "@/components/ProjectShowcaseGrid";
@@ -187,7 +188,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* ── RECOGNITION & ACHIEVEMENTS ── */}
+      {/* ── HONORS & CERTIFICATIONS ── */}
       <section id="achievements">
         <div className="section-label reveal visible">
           <svg
@@ -203,7 +204,7 @@ export default function HomePage() {
             <circle cx="12" cy="8" r="6" />
             <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
           </svg>
-          Recognition &amp; Achievements
+          Honors &amp; Certifications
         </div>
 
         <div className="reveal visible">
@@ -246,12 +247,29 @@ export default function HomePage() {
                 href={`/blog/${post.slug}`}
                 className="explore-blog-item"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb} alt={post.title} />
+                <div className="explore-blog-thumb">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={thumb} alt={post.title} />
+                </div>
                 <div className="explore-blog-info">
                   <h4>{post.title}</h4>
                   <span>{post.date}</span>
                 </div>
+                <svg
+                  className="explore-blog-arrow"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
               </Link>
             );
           })}
@@ -290,43 +308,7 @@ export default function HomePage() {
           GitHub Contributions
         </div>
 
-        <div
-          className="reveal visible"
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            width: "100%",
-            marginBottom: "40px",
-            overflowX: "auto",
-            paddingBottom: "10px",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="gh-graph-dark"
-            src={`https://ghchart.rshah.org/19a5ff/${SITE_CONFIG.handle}`}
-            style={{
-              width: "100%",
-              maxWidth: "720px",
-              height: "auto",
-              minWidth: "500px",
-              filter: "invert(1) hue-rotate(180deg) brightness(1.2)",
-            }}
-            alt="GitHub Contributions Grid Dark"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="gh-graph-light"
-            src={`https://ghchart.rshah.org/19a5ff/${SITE_CONFIG.handle}`}
-            style={{
-              width: "100%",
-              maxWidth: "720px",
-              height: "auto",
-              minWidth: "500px",
-            }}
-            alt="GitHub Contributions Grid Light"
-          />
-        </div>
+        <GitHubContributions />
       </section>
     </PortfolioShell>
   );
